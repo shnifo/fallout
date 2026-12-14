@@ -140,8 +140,8 @@ export const grenadeTable = [
     { max: 8, name: "Gas Grenade", dmg: "11 X splash", cost: "25c" },
     { max: 10, name: "Frag Grenade", dmg: "12 X splash", cost: "30c" },
     { max: 12, name: "Chem Grenade", dmg: "13 X splash", cost: "35c" },
-    { max: 14, name: "Cluster Grenade", dmg: "14 X splash", cost: "40c" },
-    { max: 99, name: "Earthbreaker Grenade", dmg: "15 X splash", cost: "45c" }
+    { max: 14, name: "Nuclear Grenade", dmg: "14 X splash", cost: "40c" },
+    { max: 99, name: "Fusion Grenade", dmg: "15 X splash", cost: "45c" }
 ];
 
 // ---------- PERK DATA ----------
@@ -149,7 +149,7 @@ export const grenadeTable = [
 export const perkData = {
     STRENGTH: [
         { name: "Big Back", desc: "Gain +1 heavy limit and you cannot be shoved or grappled." },
-        { name: "Berserker", desc: "Gain an extra action by skipping your next turn or slaying an enemy." },
+        { name: "Berserker", desc: "Gain an extra action by skipping your next turn or after slaying an enemy." },
         { name: "Blacksmith", desc: "Repairing costs 1 fewer scrap." },
         { name: "Healing Factor", desc: "Remove 1 Injury when you sleep while at full HP." },
         { name: "Zero Waste", desc: "Harvesting a slain creature has a 50% chance to yield an additional scrap/flesh." },
@@ -166,7 +166,7 @@ export const perkData = {
         { name: "Specialist", desc: "Deal +1 damage with all attacks using a chosen weapon type." },
         { name: "Cardio Bunny", desc: "Sprint costs no action but moves -1 distance and the save requires a 6 to succeed." },
         { name: "Adrenaline Rush", desc: "When you use Resist on a roll and take a result below a 4, regain Resist. " },
-        { name: "Gotta Go Fast", desc: "Sprint moves +1 distance and if you do not attack it also grants you defend." },
+        { name: "Gotta Go Fast", desc: "Sprint moves +1 distance and if you do not attack it also grants you Defend." },
         { name: "Ninja", desc: "You can move while sneaking and can attempt to sneak on any terrain." },
         { name: "Guerrilla", desc: "Rubble is instead treated as cover for you." },
         { name: "Sniper", desc: "Attacks ignore cover and weapons with long or extra long range gain +1 range." },
@@ -178,10 +178,10 @@ export const perkData = {
     ],
 
     ENDURANCE: [
-        { name: "Mirror Force", desc: "When you lose HP while you have defend or from a crit, the attacker loses the same amount." },
+        { name: "Mirror Force", desc: "When you lose HP while Defending or from a crit, the attacker loses the same amount." },
         { name: "Fast Metabolism", desc: "Gain +10 max HP and immunity to ailments." },
         { name: "Acquired Taste", desc: "Treat irradiated food and drink as dirty instead." },
-        { name: "Second Wind", desc: "Removing statuses is twice as effective when the status is above 5." },
+        { name: "Second Wind", desc: "Status removal effects are twice as effective when the affected status is above 5." },
         { name: "All-nighter", desc: "You can scavenge a settlement instead of sleeping." },
         { name: "Super Mutant", desc: "Serum lasts two days and suppresses the effects of statuses above 5." },
         { name: "Radiotherapy", desc: "Heal 10% HP each time you gain one or more Mutation." },
@@ -411,7 +411,7 @@ export const artifacts = [ // "action to use, reduce cost equal to roll. While p
     {name: "Red Artifact", effect: "Cripple a creature, 6 HP, mid, 100c"},
     {name: "Orange Artifact", effect: "Generate a rubble tile, 6 HP, mid, 100c"},
     {name: "Yellow Artifact", effect: "Give a player defend, 6 HP, mid, 100c"},
-    {name: "Green Artifact", effect: "Clear a tile, 3 HP, mid, 100c"},
+    {name: "Green Artifact", effect: "Clear a tile, 6 HP, mid, 100c"},
     {name: "Blue Artifact", effect: "Move a creature 1 space, 6 HP, mid, 100c"},
     {name: "Purple Artifact", effect: "Generate a cover tile, 6 HP, mid, 100c"}     
 ];
@@ -764,7 +764,7 @@ export const rationWaterTable = [
   { name: "Irradiated Water",  effect: "-1 Thirst, +1 Mutation, 5c" },
   { name: "Dirty Water",       effect: "-1 Thirst, END save or +1 Mutation, 5c" },
   { name: "Clean Water",       effect: "-1 Thirst, 5c" },
-  { name: "Healthy Water",      effect: "-1 Thirst, -1 Fatigue, +10% HP, 10c" },
+  { name: "Healthy Water",     effect: "-1 Thirst, -1 Fatigue, +10% HP, 10c" },
   { name: "Irradiated Ration", effect: "-1 Hunger, +1 Mutation, 5c" },
   { name: "Dirty Ration",      effect: "-1 Hunger, END save or +1 Mutation, 5c" },
   { name: "Clean Ration",      effect: "-1 Hunger, 5c" },
@@ -772,14 +772,15 @@ export const rationWaterTable = [
   
 ];
 
-export const moraleTable = [
+export const moraleTable = [ //gain 1 morale by completing the main quest for a town.  Lose 1 morale by completing the quest for a rival town for contested quests, or by destroying the town. 
   { value: "+5", effect: "unlock quest to join faction (must defeat tier 6 boss battle)" },
   { value: "+4", effect: "40% discount" },
   { value: "+3", effect: "upgrade faction shop" },
   { value: "+2", effect: "20% discount" },
   { value: "+1", effect: "unlock faction shop" },
   { value: "-1", effect: "-1 shop" },
-  { value: "-2", effect: "+100% prices" },
-  { value: "-3", effect: "faction collapses and can no longer be rolled" },
+  { value: "-2", effect: "+50% prices" },
+  { value: "-3", effect: "+100% prices" },
+  { value: "-4", effect: "faction collapses and can no longer be rolled" },
 ];
 
