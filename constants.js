@@ -49,12 +49,12 @@ export /* crit = choose weapon type and gain random augmented effect. Augments a
         [12, "Combat Rifle", "10 P", "large", "long", "AGI", "110c"],
         [14, "Assault Rifle", "11 P", "large", "long", "AGI", "130c"],
         [99, "Furiosa", "12 P", "large", "long", "AGI", "150c"]],
-        E4: [[6, "Pulse Rifle", "2x5 N", "power", "long", "INT", "60c"],
-        [8, "Photon Rifle", "2x6 N", "power", "long", "INT", "80c"],
-        [10, "Electron Rifle", "2x7 N", "power", "long", "INT", "100c"],
-        [12, "Ion Rifle", "2x8 N", "power", "long", "INT", "120c"],
-        [14, "Plasma Rifle", "2x9 N", "power", "long", "INT", "140c"],
-        [99, "Neutrino", "2x10 N", "power", "long", "INT", "160c"]],
+        E4: [[6, "Pulse Rifle", "2x5 N", "core", "long", "INT", "60c"],
+        [8, "Photon Rifle", "2x6 N", "core", "long", "INT", "80c"],
+        [10, "Electron Rifle", "2x7 N", "core", "long", "INT", "100c"],
+        [12, "Ion Rifle", "2x8 N", "core", "long", "INT", "120c"],
+        [14, "Plasma Rifle", "2x9 N", "core", "long", "INT", "140c"],
+        [99, "Neutrino", "2x10 N", "core", "long", "INT", "160c"]],
         E5: [[6, "Boomstick", "3x4 P", "small", "short", "AGI", "50c"],
         [8, "Hunting Shotgun", "3x5 P", "small", "short", "AGI", "60c"],
         [10, "Caravan Shotgun", "3x6 P", "small", "short", "AGI", "70c"],
@@ -133,7 +133,7 @@ export const ammoTable = [ // crit = get ammo of your choice (random grenade tie
     { type: "Grenades", roll: "1d6", cost: 0 }, 
     { type: "Fuel", roll: "1d6", cost: 20 }, 
     { type: "Large Rounds", roll: "1d6+4", cost: 10 }, 
-    { type: "Power Cells", roll: "1d6+2", cost: 15 } 
+    { type: "Energy Cores", roll: "1d6+2", cost: 15 } 
 ];
 export const grenadeTable = [ 
     { max: 6, name: "Scrap Grenade", dmg: "10 X splash", cost: "20c" },
@@ -235,7 +235,7 @@ export const backgroundData = [
     { name: "Scientist", desc: "You can convert any 3 irradiated items into 1 Serum." },
     { name: "Engineer", desc: "Repairing technology takes 1 fewer scrap and does not require a roll." },
     { name: "Tailor", desc: "You can convert any 3 scrap into 2 of another scrap." },
-    { name: "Electrician", desc: "You can convert Tech Scraps into Energy Cells and 3 Energy Cells ↔ 2 Power Cells." }
+    { name: "Electrician", desc: "You can convert Tech Scraps into Energy Cells and 3 Energy Cells ↔ 2 Energy Cores." }
 ];
 
 // === Ruins Table ===
@@ -753,7 +753,7 @@ export const miscTable = [
   { name: "Animal Flesh",  effect: "-1 Hunger, dirty, 5c" },
   { name: "Mutant Flesh",  effect: "-1 Hunger, -1 Injury, irradiated, 5c" },
   { name: "Human Flesh",   effect: "-1 Hunger, addictive, 5c" },
-  { name: "Eldritch Coin",   effect: "Reroll 1 die from ANY roll except enemy crits, 20c" },
+  { name: "Eldritch Coin",   effect: "Reroll 1 die from ANY roll except critical successes, 20c" },
   { name: "Eldritch Candle",  effect: "Make a stat roll result a 6 instead of rolling, 30c" },
   { name: "Eldritch Knife",  effect: "Duplicate any item, both copies are blessed and cannot be duplicated, 50c" },
   { name: "Serum",   effect: "Gain +1 to all stat rolls for 1 day, addictive, 20c" },  
