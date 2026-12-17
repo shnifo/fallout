@@ -105,7 +105,7 @@ export /* crit = choose weapon type and gain random augmented effect. Augments a
         [99, "Firecracker", "11 X", "-", "melee", "END", "150c"]]
     };
 
-export const recipeTable = [
+export const recipeTable = [ //gain a random magazoine on crit scavenge, unlocking the next recipe from that book in order. 
     { book: "Gunsmith Magazine", recipe: "1 Gun Scrap + gun = auto mod: -1 dmg, 2x hits, +1 ammo" },
     { book: "Gunsmith Magazine", recipe: "1 Gun Scrap + gun = scope mod: Use action to aim down scope. next attack gains +1 dmg and is an aimed shot" },
     { book: "Gunsmith Magazine", recipe: "1 Armor Scrap + melee/fist = hydraulic mod: +1 dmg, 1 turn cooldown" },
@@ -183,7 +183,7 @@ export const perkData = {
         { name: "Acquired Taste", desc: "Treat irradiated food and drink as dirty instead." },
         { name: "Second Wind", desc: "Status removal effects are twice as effective when the affected status is above 5." },
         { name: "All-nighter", desc: "You can scavenge a settlement instead of sleeping." },
-        { name: "Super Mutant", desc: "Serum lasts two days and suppresses the effects of statuses above 5." },
+        { name: "Glorious Evolution", desc: "Serum lasts two days and suppresses the effects of statuses above 5." },
         { name: "Radiotherapy", desc: "Heal 10% HP each time you gain one or more Mutation." },
         { name: "Hoarder", desc: "Stackables can now stack to 20 before becoming heavy." },
         { name: "Perseverance", desc: "After rolling a stat at 0 or 1, restore Skill." },
@@ -195,7 +195,7 @@ export const perkData = {
     INTELLIGENCE: [
         { name: "Artisan", desc: "Pristine items have +30% sell value." },
         { name: "Substance Enthusiast", desc: "Heal 10% HP when you use an addictive item." },
-        { name: "Trash to Treasure", desc: "You can use broken items." },
+        { name: "Trash to Treasure", desc: "You can use broken items, applying the reversed bonus of their pristine versions." },
         { name: "Discerning Eye", desc: "You can reroll the type of scavenging complication you get once." },
         { name: "Gifted", desc: "You can replace two rolled 1s with a 6." }, 
         { name: "Green Thumb", desc: "Plants gain +2 yield but are destroyed if removed from your inventory." },
@@ -248,9 +248,9 @@ export const RuinsTable = { // abundant = +1 to roll, +1 reroll, and no multi-sc
     16: "Factory: Contains a random heavy multitech (functions as two techs combined)",
     21: "Museum: Contains a random artifact you don't have.",
     22: "Armory: Scavenging armor is abundant.",
-    23: "Park: Contains a random large plant. (heavy, +3 yield).",
+    23: "Park: Contains a random large plant. (heavy, +2 yield).",
     24: "Railyard: Generates another Railyard on a corner hex. You can fast travel between cleared Railyards.",
-    25: "Library: Order a recipe that arrives on level up",
+    25: "Library: Order a magazine that arrives on level up",
     26: "Warehouse: Scavenging scrap is abundant.",
     31: "Casino: Scavenges contain slot machines. Spend 30c to make 1d6×10c, can Luck/Resist. Crit = 100c + break, 1 = break. use hackerator to make roll a crit",
     32: "Graveyard: Contains one of each offering vessel",
@@ -260,7 +260,7 @@ export const RuinsTable = { // abundant = +1 to roll, +1 reroll, and no multi-sc
     36: "Bank: Deposit cash, grows 20% on level up. Withdraw at any bank.",
     41: "Army Base: Scavenging weapons is abundant.",
     42: "Restaurant: Scavenging rations is abundant",
-    43: "Quarry: Scavenges contain heavy ore worth 1d6×20c, can be excavated with a grenade or use hammerator.",
+    43: "Quarry: Scavenges contain a heavy ore deposit worth 1d6×20c, can be excavated with a grenade or hammerator.",
     44: "Crashed Ship: Contains an elite max tier aberration that attacks after combat. flees below half hp. 1/6 to attack after any combat with +1 dmg and all armor. harvest for augmented biogel (make item augmented)",
     45: "Outpost: Scavenging ammo is abundant.",
     46: "Foundry: Can upgrade one Tinker's Digest crafted item to heavy with doubled effect",
